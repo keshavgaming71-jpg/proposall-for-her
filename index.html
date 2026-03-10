@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif;}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background:linear-gradient(135deg,#fff0f5,#f3e8ff,#ffe4ec);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* ===== slider ===== */
+.slider{
+  width:100%;
+  height:100%;
+  display:flex;
+  transition:transform .6s ease;
+}
+
+.screen{
+  min-width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+/* ===== card ===== */
+.card{
+  width:320px;
+  background:rgba(255,255,255,.75);
+  backdrop-filter:blur(14px);
+  border-radius:30px;
+  padding:22px;
+  text-align:center;
+  box-shadow:0 20px 50px rgba(0,0,0,.15);
+}
+
+/* top box */
+.topbox{
+  background:linear-gradient(180deg,#ffd6e7,#ffc2dc);
+  border-radius:22px;
+  padding:18px;
+  margin-bottom:15px;
+}
+
+.topbox img{width:110px}
+
+/* titles */
+.title{
+  font-family:"Great Vibes",cursive;
+  font-size:32px;
+  color:#444;
+  margin-bottom:6px;
+}
+
+.text{
+  font-size:14px;
+  color:#666;
+  margin-bottom:18px;
+  line-height:1.4;
+}
+
+/* button */
+.btn{
+  border:none;
+  padding:12px 28px;
+  border-radius:999px;
+  font-weight:600;
+  cursor:pointer;
+  background:linear-gradient(135deg,#f7a8c4,#e48fb0);
+  color:#5a3a45;
+  box-shadow:0 8px 20px rgba(228,143,176,.4);
+}
+
+/* ===== hearts list ===== */
+.heartbar{
+  padding:18px;
+  border-radius:18px;
+  margin:12px 0;
+  font-weight:500;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.h1{background:linear-gradient(135deg,#ffd6c9,#ffc1a6);}
+.h2{background:linear-gradient(135deg,#ffcde1,#f4a6c4);}
+.h3{background:linear-gradient(135deg,#d9c7ff,#bfa8ff);}
+
+.hidden{opacity:.4}
+
+/* final message */
+.bigtext{
+  font-size:14px;
+  color:#555;
+  line-height:1.5;
+  margin-top:12px;
+
+.signature{
+ margin-top:25px;
+ font-size:15px;
+ color:#777;
+}
+
+.signature span{
+ font-family:"Great Vibes, cursive;
+ font-size:24px;
+ color:#ff4da6;
+ text-shadow:0 0 10px
+rgba(255,77,166,,.6);
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="slider" id="slider">
+
+<!-- ✅ SCREEN 1 -->
+<div class="screen">
+  <div class="card">
+    <div class="topbox">
+      <img src="bunny.png">
+    </div>
+    <div class="title">Hey Cutiepie</div>
+    <div class="text">
+      Can we talk for a moment? There's something important I want to tell you.
+    </div>
+    <button class="btn" onclick="go(1)">Continue ❤️</button>
+  </div>
+</div>
+
+<!-- ✅ SCREEN 2 -->
+<div class="screen">
+  <div class="card">
+    <div class="topbox" style="background:linear-gradient(180deg,#e4d4ff,#d4c2ff)">
+      <img src="cat.png">
+    </div>
+    <div class="text">
+      I've realized that you are very special to me  .
+    </div>
+    <button class="btn" onclick="go(2)">Next →</button>
+  </div>
+</div>
+
+<!-- ✅ SCREEN 3 -->
+<div class="screen">
+  <div class="card">
+    <div class="title">Little things I want to tell you…</div>
+    <div class="text">Tap each one</div>
+
+    <div class="heartbar h1 hidden" onclick="reveal(this)">
+      ❤️
+    </div>
+
+    <div class="heartbar h2 hidden" onclick="reveal(this)">
+      💖
+    </div>
+
+    <div class="heartbar h3 hidden" onclick="reveal(this)">
+      💜
+    </div>
+
+    <button class="btn" onclick="go(3)">My message →</button>
+  </div>
+</div>
+
+<!-- ✅ SCREEN 4 -->
+<div class="screen">
+  <div class="card">
+    <div class="title">Heyy cutiee</div>
+    <div class="bigtext">
+      I don't know what the future holds, 
+     but i do know that spending time with you feels 
+  truly special and i love that moment with you 
+     <div class ="signature">
+       Yours Truly <br>
+      <span>Namkeen😋❤️‍🩹</span>
+     </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function go(step){
+  document.getElementById("slider").style.transform =
+    "translateX(-" + (step*100) + "%)";
+}
+
+function reveal(el){
+  el.classList.remove("hidden");
+
+  if(el.classList.contains("h1"))
+    el.innerText="every moment with you feels like a pure heaven.";
+
+  if(el.classList.contains("h2"))
+    el.innerText="Your presence has given a new meaning of peace and happiness in my life.";
+
+  if(el.classList.contains("h3"))
+    el.innerText="You mean so much to me, That i can't imagine my life without you cutiee.";
+}
+</script>
+
+</body>
+</html>
